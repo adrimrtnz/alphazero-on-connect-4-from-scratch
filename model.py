@@ -285,8 +285,17 @@ def node_q_value(node):
         return 0 
     return node.get('value_sum', 0) / node.get('visit_count')
 
-# Step 29 - ucb_score (not yet solved)
-# TODO: implement
+# Step 29 - ucb_score
+import math
+
+def ucb_score(parent, child, c_puct=1.5):
+    # return Q(child) + c_puct * prior * sqrt(N_parent) / (1 + N_child)
+    N_parent = parent.get('visit_count', 0)
+    N_child = child.get('visit_count', 0)
+    q_c = node_q_value(child) if N_child != 0 else 0
+    frac = math.sqrt(N_parent) / (1 + N_child)
+
+    return q_c + c_puct * child.get('prior', 0) * frac
 
 # Step 30 - select_best_child (not yet solved)
 # TODO: implement
