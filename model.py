@@ -297,8 +297,17 @@ def ucb_score(parent, child, c_puct=1.5):
 
     return q_c + c_puct * child.get('prior', 0) * frac
 
-# Step 30 - select_best_child (not yet solved)
-# TODO: implement
+# Step 30 - select_best_child
+def select_best_child(node, legal_actions, c_puct=1.5):
+    # return (action, child) maximizing PUCT among legal children of node.
+    legal = set(legal_actions)
+    candidates = [
+        (action, child)
+        for action, child in node.get('children', {}).items()
+        if action in legal
+    ]
+    best = max(candidates, key=lambda c: ucb_score(node, c[1], c_puct))
+    return best
 
 # Step 31 - select_leaf (not yet solved)
 # TODO: implement
