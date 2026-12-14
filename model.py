@@ -303,14 +303,20 @@ def select_best_child(node, legal_actions, c_puct=1.5):
     legal = set(legal_actions)
     candidates = [
         (action, child)
-        for action, child in node.get('children', {}).items()
+        for action, child in node['children'].items()
         if action in legal
     ]
     best = max(candidates, key=lambda c: ucb_score(node, c[1], c_puct))
     return best
 
-# Step 31 - select_leaf (not yet solved)
-# TODO: implement
+# Step 31 - select_leaf
+def select_leaf(root, c_puct):
+    # walk down the MCTS tree picking the best PUCT child until a non-expanded node is reached
+    best = root
+    while best.get('is_expanded', False):
+        legal_a = list(best['children'].keys())
+        best = select_best_child(best, legal_actions=legal_a, c_puct=c_puct)  
+    return best
 
 # Step 32 - evaluate_with_network (not yet solved)
 # TODO: implement
