@@ -314,8 +314,8 @@ def select_leaf(root, c_puct):
     # walk down the MCTS tree picking the best PUCT child until a non-expanded node is reached
     best = root
     while best.get('is_expanded', False):
-        legal_a = list(best['children'].keys())
-        best = select_best_child(best, legal_actions=legal_a, c_puct=c_puct)  
+        legal_a = list(best.get('children', dict()).keys())
+        _, best = select_best_child(best, legal_actions=legal_a, c_puct=c_puct)  
     return best
 
 # Step 32 - evaluate_with_network (not yet solved)
