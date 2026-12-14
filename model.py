@@ -303,7 +303,7 @@ def select_best_child(node, legal_actions, c_puct=1.5):
     legal = set(legal_actions)
     candidates = [
         (action, child)
-        for action, child in node['children'].items()
+        for action, child in node.get('children', dict()).items()
         if action in legal
     ]
     best = max(candidates, key=lambda c: ucb_score(node, c[1], c_puct))
