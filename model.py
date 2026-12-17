@@ -318,8 +318,15 @@ def select_leaf(root, c_puct):
         _, best = select_best_child(best, legal_actions=legal_a, c_puct=c_puct)  
     return best
 
-# Step 32 - evaluate_with_network (not yet solved)
-# TODO: implement
+# Step 32 - evaluate_with_network
+def evaluate_with_network(net, state, to_play):
+    # run net on encoded state and return (masked priors np.ndarray (7,), value float)
+    with torch.no_grad():
+        enc_board     = board_to_torch_tensor(state, to_play)
+        logits, value = policy_value_forward(net, enc_board)
+        mask   = action_mask(state)
+        priors = masked_log_softmax(logits, mask).exp()
+    return priors.squeeze(0).detach().cpu().numpy(), value.item()
 
 # Step 33 - expand_node (not yet solved)
 # TODO: implement
