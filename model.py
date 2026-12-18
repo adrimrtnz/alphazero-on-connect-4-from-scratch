@@ -343,8 +343,17 @@ def expand_node(node, priors):
 
     node['is_expanded'] = True
 
-# Step 34 - backup_value (not yet solved)
-# TODO: implement
+# Step 34 - backup_value
+def backup_value(leaf, value):
+    # walk from leaf up through parents, updating visit_count and value_sum with alternating signs
+    node = leaf
+    node['visit_count'] += 1
+    node['value_sum']    = node['value_sum'] + value
+
+    while node['parent']:
+        node['parent']['visit_count'] += 1
+        node['parent']['value_sum']    = -node['value_sum']
+        node = node['parent']
 
 # Step 35 - run_one_simulation (not yet solved)
 # TODO: implement
