@@ -328,8 +328,20 @@ def evaluate_with_network(net, state, to_play):
         priors = masked_log_softmax(logits, mask).exp()
     return priors.squeeze(0).detach().cpu().numpy(), value.item()
 
-# Step 33 - expand_node (not yet solved)
-# TODO: implement
+# Step 33 - expand_node
+def expand_node(node, priors):
+    # attach a child node for every legal move with the corresponding network prior
+    v_moves = valid_moves(node['board'])
+    other = other_player(node['to_play'])
+    
+    for move in v_moves:
+        child_board = drop_piece(node['board'], column=move, player=node['to_play'])
+        child = make_mcts_node(prior=priors[move], parent=node)
+        child['board'] = child_board
+        child['to_play'] = other
+        node['children'][move] = child
+
+    node['is_expanded'] = True
 
 # Step 34 - backup_value (not yet solved)
 # TODO: implement
