@@ -355,8 +355,20 @@ def backup_value(leaf, value):
         node['parent']['value_sum']    = -node['value_sum']
         node = node['parent']
 
-# Step 35 - run_one_simulation (not yet solved)
-# TODO: implement
+# Step 35 - run_one_simulation
+def run_one_simulation(root, net, c_puct):
+    # run one MCTS simulation: select a leaf, evaluate, expand if non-terminal, backup.
+    leaf = select_leaf(root, c_puct)
+    done, winner = is_terminal(leaf.get('board'))
+
+    if not done:
+        priors, value = evaluate_with_network(
+            net=net,
+            state=leaf.get('board'),
+            to_play=leaf.get('to_play')
+            )
+        expand_node(leaf, priors)
+        backup_value(leaf, value)
 
 # Step 36 - run_mcts (not yet solved)
 # TODO: implement
