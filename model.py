@@ -416,8 +416,8 @@ def mcts_choose_action(state, to_play, net, num_simulations, c_puct, temperature
     root = run_mcts(state, to_play, net, num_simulations, c_puct)
     policy = visit_count_policy(root, temperature)
     mask = action_mask(state)
-    action = sample_action_from_policy(policy, mask, temperature)
-    return action, policy.numpy()
+    action = sample_action_from_policy(torch.tensor(policy), mask, temperature)
+    return action, policy
 
 # Step 39 - record_self_play_step (not yet solved)
 # TODO: implement
