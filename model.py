@@ -387,8 +387,28 @@ def run_mcts(state, to_play, net, num_simulations, c_puct):
     
     return root
 
-# Step 37 - visit_count_policy (not yet solved)
-# TODO: implement
+# Step 37 - visit_count_policy
+def visit_count_policy(root, temperature=1.0):
+    # convert root child visit counts into a length-7 probability vector over columns
+    visit_count = np.zeros(7)
+    total = 0
+
+    if not root.get('children', dict()):
+        # fallback to uniform
+        return np.ones(7) / 7
+
+    for child_idx, child_data in root.get('children', dict()).items():
+        visit_count[child_idx] = child_data.get('visit_count', 0)
+    
+    if temperature == 0.0:
+        # collapse onto the sinfle most-visited column
+        best = np.argmax(visit_count)
+        out = np.zeros(7)
+        out[best] = 1.0
+        return out
+    
+    visit_count = visit_count ** (1 / temperature)
+    return visit_count / visit_count.sum()
 
 # Step 38 - mcts_choose_action (not yet solved)
 # TODO: implement
