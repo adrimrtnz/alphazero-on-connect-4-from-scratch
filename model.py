@@ -347,13 +347,15 @@ def expand_node(node, priors):
 def backup_value(leaf, value):
     # walk from leaf up through parents, updating visit_count and value_sum with alternating signs
     node = leaf
+    current_value = -value
     node['visit_count'] += 1
     node['value_sum']    = node['value_sum'] + value
 
     while node['parent']:
         node['parent']['visit_count'] += 1
-        node['parent']['value_sum']    = -node['value_sum']
+        node['parent']['value_sum']   += current_value
         node = node['parent']
+        current_value = -current_value
 
 # Step 35 - run_one_simulation
 def run_one_simulation(root, net, c_puct):
@@ -368,7 +370,10 @@ def run_one_simulation(root, net, c_puct):
             to_play=leaf.get('to_play')
             )
         expand_node(leaf, priors)
-        backup_value(leaf, value)
+    else:
+        value = 0 if winner == 0 else -1
+        leaf['is_expanded'] = False
+    backup_value(leaf, value)
 
 # Step 36 - run_mcts (not yet solved)
 # TODO: implement
