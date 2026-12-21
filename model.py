@@ -401,7 +401,7 @@ def visit_count_policy(root, temperature=1.0):
         visit_count[child_idx] = child_data.get('visit_count', 0)
     
     if temperature == 0.0:
-        # collapse onto the sinfle most-visited column
+        # collapse onto the single most-visited column
         best = np.argmax(visit_count)
         out = np.zeros(7)
         out[best] = 1.0
